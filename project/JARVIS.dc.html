@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#04060a;color:#e6edf2;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}a{color:#9fe8ff}a:hover{color:#fff}input[type=range]{height:4px}</style>
+</helmet>
+<div data-screen-label="JARVIS" style="position:relative;width:100vw;height:100vh;min-width:1180px;min-height:720px;overflow:hidden;background:#04060a">
+<div style="position:absolute;inset:0;background:{{ bgGlow }};transition:background .8s"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.7))"></div>
+<x-import component-from-global-scope="jarvis-head" from="./jarvis-head.js" state="{{ st }}" color-a="{{ ac }}" color-b="{{ ac2 }}" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+
+<div style="position:absolute;left:20px;top:20px;width:18px;height:18px;border-left:1px solid {{ acDim }};border-top:1px solid {{ acDim }}"></div>
+<div style="position:absolute;right:20px;top:20px;width:18px;height:18px;border-right:1px solid {{ acDim }};border-top:1px solid {{ acDim }}"></div>
+<div style="position:absolute;left:20px;bottom:20px;width:18px;height:18px;border-left:1px solid {{ acDim }};border-bottom:1px solid {{ acDim }}"></div>
+<div style="position:absolute;right:20px;bottom:20px;width:18px;height:18px;border-right:1px solid {{ acDim }};border-bottom:1px solid {{ acDim }}"></div>
+
+<div style="position:absolute;left:48px;right:48px;top:36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="width:9px;height:9px;border-radius:50%;background:{{ ac }};box-shadow:0 0 14px {{ ac }}"></div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="font-size:17px;font-weight:500;letter-spacing:.42em">JARVIS</div>
+<div style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:#6c7a85">RDZEŃ 4.2 · POŁĄCZONY</div>
+</div>
+</div>
+<div style="display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(10,16,22,.6);border:1px solid {{ acFaint }};backdrop-filter:blur(10px)">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+<div onClick="{{ m.onClick }}" style="padding:8px 20px;border-radius:999px;font-size:13.5px;cursor:pointer;background:{{ m.bg }};color:{{ m.fg }};transition:all .25s;user-select:none">{{ m.label }}</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:22px">
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+<div style="font-family:'Geist Mono',monospace;font-size:22px;font-weight:400;letter-spacing:.04em">{{ hhmm }}<span style="color:#55626c;font-size:14px">:{{ ss }}</span></div>
+<div style="font-size:12px;color:#7a8892">{{ dateStr }}</div>
+</div>
+<div onClick="{{ toggleSettings }}" style="width:40px;height:40px;border-radius:50%;border:1px solid {{ acFaint }};display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(10,16,22,.6)" style-hover="border-color:#ffffff55">
+<div style="width:14px;height:14px;border-radius:50%;border:2px solid {{ ac }};box-sizing:border-box"></div>
+</div>
+</div>
+</div>
+
+<!-- PANELE: lewa -->
+<div style="position:absolute;left:48px;top:120px;width:320px;display:flex;flex-direction:column;gap:16px;opacity:{{ pOp }};transform:translateX({{ pTxL }});pointer-events:{{ pPe }};transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)">
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">SYSTEM</span><span style="font-family:'Geist Mono',monospace;font-size:10.5px;color:{{ ac }}">● ONLINE</span></div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:40px;font-weight:300;line-height:1">{{ cpu }}<span style="font-size:18px;color:#7a8892">%</span></span><span style="font-size:12px;color:#7a8892">obciążenie CPU</span></div>
+<div style="display:flex;align-items:flex-end;gap:3px;height:42px">
+<sc-for list="{{ spark }}" as="b" hint-placeholder-count="16"><div style="width:5px;height:{{ b.h }};background:{{ b.c }};border-radius:1px;transition:height .6s"></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ meters }}" as="m" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#aab6be">{{ m.label }}</span><span style="font-family:'Geist Mono',monospace">{{ m.val }}</span></div>
+<div style="height:3px;background:rgba(255,255,255,.07);border-radius:2px"><div style="height:3px;width:{{ m.w }};background:{{ ac }};border-radius:2px;transition:width .8s"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">WARSZAWA</span><span style="font-size:12px;color:#7a8892">odczuwalna −1°</span></div>
+<div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:52px;font-weight:300;line-height:1">3°</span><span style="font-size:15px;color:#c3ced5">Zachmurzenie, wiatr 14 km/h</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.06);padding-top:14px">
+<div style="display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6c7a85">20:00</span><span style="font-size:15px">2°</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6c7a85">22:00</span><span style="font-size:15px">1°</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6c7a85">00:00</span><span style="font-size:15px">0°</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:11px;color:#6c7a85">02:00</span><span style="font-size:15px;color:{{ ac }}">−1°</span></div>
+</div>
+</div>
+</div>
+
+<!-- PANELE: prawa -->
+<div style="position:absolute;right:48px;top:120px;width:320px;display:flex;flex-direction:column;gap:16px;opacity:{{ pOp }};transform:translateX({{ pTxR }});pointer-events:{{ pPe }};transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)">
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">JUTRO · CZWARTEK</span><span style="font-family:'Geist Mono',monospace;font-size:10.5px;color:#6c7a85">{{ tasksLeft }}</span></div>
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="4">
+<div onClick="{{ t.onClick }}" style="display:flex;gap:14px;align-items:center;cursor:pointer;opacity:{{ t.op }};transition:opacity .3s">
+<div style="width:16px;height:16px;border-radius:4px;border:1px solid {{ t.bd }};background:{{ t.bg }};flex:none;transition:all .2s"></div>
+<span style="font-family:'Geist Mono',monospace;font-size:12.5px;color:{{ ac }};width:42px;flex:none">{{ t.time }}</span>
+<span style="font-size:14.5px;text-decoration:{{ t.td }}">{{ t.name }}</span>
+</div>
+</sc-for>
+</div>
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;max-height:300px;overflow:hidden">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">ROZMOWA</span>
+<sc-if value="{{ noHistory }}" hint-placeholder-val="{{ true }}"><span style="font-size:13.5px;color:#7a8892;text-wrap:pretty">Tu pojawi się historia rozmowy. Naciśnij spację, żeby zacząć.</span></sc-if>
+<sc-for list="{{ history }}" as="h" hint-placeholder-count="0">
+<div style="display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px">
+<span style="font-size:13px;color:#7a8892">{{ h.q }}</span>
+<span style="font-size:13.5px;line-height:1.45;text-wrap:pretty">{{ h.a }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- DOM: lewa -->
+<div style="position:absolute;left:48px;top:120px;width:320px;display:flex;flex-direction:column;gap:16px;opacity:{{ dOp }};transform:translateX({{ dTxL }});pointer-events:{{ dPe }};transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)">
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:20px">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">OŚWIETLENIE</span>
+<sc-for list="{{ lights }}" as="l" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{ l.name }}</span><span style="font-family:'Geist Mono',monospace;font-size:11.5px;color:{{ l.sc }}">{{ l.status }}</span></div>
+<div onClick="{{ l.toggle }}" style="width:40px;height:22px;border-radius:11px;background:{{ l.tBg }};position:relative;cursor:pointer;transition:background .25s;flex:none"><div style="position:absolute;top:3px;left:{{ l.kx }};width:16px;height:16px;border-radius:50%;background:{{ l.kBg }};transition:left .25s"></div></div>
+</div>
+<input type="range" min="0" max="100" value="{{ l.v }}" onChange="{{ l.onV }}" style="width:100%;margin:0;accent-color:{{ ac }};opacity:{{ l.sOp }}">
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- DOM: prawa -->
+<div style="position:absolute;right:48px;top:120px;width:320px;display:flex;flex-direction:column;gap:16px;opacity:{{ dOp }};transform:translateX({{ dTxR }});pointer-events:{{ dPe }};transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)">
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">KLIMAT · SALON</span>
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div onClick="{{ tempDown }}" style="width:44px;height:44px;border-radius:50%;border:1px solid {{ acFaint }};display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;user-select:none" style-hover="background:rgba(255,255,255,.05)">−</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:52px;font-weight:300;line-height:1">{{ temp }}°</span><span style="font-size:12px;color:#7a8892">teraz 20,8° · grzanie</span></div>
+<div onClick="{{ tempUp }}" style="width:44px;height:44px;border-radius:50%;border:1px solid {{ acFaint }};display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;user-select:none" style-hover="background:rgba(255,255,255,.05)">+</div>
+</div>
+</div>
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">DRZWI WEJŚCIOWE</span><span style="font-size:17px">{{ lockLabel }}</span></div>
+<div onClick="{{ toggleLock }}" style="padding:10px 16px;border-radius:999px;border:1px solid {{ lockBd }};color:{{ lockFg }};font-size:13px;cursor:pointer;user-select:none">{{ lockBtn }}</div>
+</div>
+<div style="background:rgba(8,13,18,.55);backdrop-filter:blur(16px);border:1px solid {{ acFaint }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">SCENY</span>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ scenes }}" as="s" hint-placeholder-count="3">
+<div onClick="{{ s.onClick }}" style="padding:12px 0;text-align:center;border-radius:10px;border:1px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};font-size:13.5px;cursor:pointer;user-select:none;transition:all .25s">{{ s.name }}</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- Napisy -->
+<div style="position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(680px,calc(100% - 820px));min-width:440px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none">
+<div style="font-size:15px;color:#8796a0;min-height:20px">{{ capUser }}</div>
+<div style="font-size:24px;font-weight:300;line-height:1.35;min-height:32px;text-wrap:pretty;color:{{ capColor }};text-shadow:0 0 24px rgba(0,0,0,.9)">{{ capMain }}</div>
+</div>
+
+<!-- Mikrofon -->
+<div style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px">
+<div onClick="{{ talk }}" style="width:68px;height:68px;border-radius:50%;border:1px solid {{ ac }};background:{{ micBg }};box-shadow:0 0 {{ micGlow }} {{ acDim }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .35s">
+<div style="display:flex;gap:3px;align-items:center;height:22px">
+<sc-for list="{{ micBars }}" as="b" hint-placeholder-count="5"><div style="width:3px;height:{{ b.h }};border-radius:2px;background:{{ micFg }};transition:height .15s"></div></sc-for>
+</div>
+</div>
+<div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.24em;color:{{ ac }}">{{ stLabel }}</div>
+</div>
+
+<!-- Stany (podgląd) -->
+<div style="position:absolute;left:48px;bottom:44px;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.18em;color:#4e5a63">STAN · KLAWISZE 1–5</span>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ states }}" as="s" hint-placeholder-count="5">
+<div onClick="{{ s.onClick }}" style="padding:7px 12px;border-radius:999px;font-size:12px;cursor:pointer;border:1px solid {{ s.bd }};background:{{ s.bg }};color:{{ s.fg }};user-select:none;transition:all .25s">{{ s.label }}</div>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute;right:48px;bottom:48px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#4e5a63;text-align:right;line-height:1.8">SPACJA · ROZMOWA<br>RUCH MYSZY · WZROK</div>
+
+<!-- Ustawienia -->
+<div onClick="{{ toggleSettings }}" style="position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:{{ setOp }};pointer-events:{{ setPe }};transition:opacity .35s"></div>
+<div style="position:absolute;top:20px;right:20px;bottom:20px;width:360px;background:rgba(10,14,19,.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:26px;transform:translateX({{ setTx }});transition:transform .5s cubic-bezier(.2,.8,.2,1);box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px;font-weight:500">Wygląd</span><div onClick="{{ toggleSettings }}" style="font-family:'Geist Mono',monospace;font-size:11px;color:#7a8892;cursor:pointer;padding:6px 10px;border:1px solid rgba(255,255,255,.1);border-radius:6px">ESC</div></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">MOTYW</span>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="5">
+<div onClick="{{ t.onClick }}" style="border-radius:12px;border:1px solid {{ t.bd }};padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;background:rgba(255,255,255,.02);transition:border-color .2s">
+<div style="height:36px;border-radius:7px;background:{{ t.grad }}"></div>
+<span style="font-size:13.5px;color:{{ t.fg }}">{{ t.name }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:#6c7a85">WŁASNE KOLORY</span>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;cursor:pointer">
+<span style="font-size:14px">Akcent</span>
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:12.5px;color:#9aa7b0">{{ customA }}</span><input type="color" value="{{ customA }}" onChange="{{ onCustomA }}" style="width:34px;height:26px;border:none;background:none;padding:0;cursor:pointer"></div>
+</label>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;cursor:pointer">
+<span style="font-size:14px">Drugi kolor (dół hologramu)</span>
+<div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Geist Mono',monospace;font-size:12.5px;color:#9aa7b0">{{ customB }}</span><input type="color" value="{{ customB }}" onChange="{{ onCustomB }}" style="width:34px;height:26px;border:none;background:none;padding:0;cursor:pointer"></div>
+</label>
+</div>
+<div style="flex:1"></div>
+<span style="font-size:12.5px;color:#6c7a85;line-height:1.5;text-wrap:pretty">Stan alarmu zawsze używa czerwieni, niezależnie od motywu.</span>
+<span style="font-size:11px;color:#4e5a63;line-height:1.5;text-wrap:pretty">Model głowy: skan Lee Perry-Smith, Infinite-Realities · CC BY 3.0</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;style&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rzeźba&quot;,&quot;Przekroje&quot;],&quot;default&quot;:&quot;Rzeźba&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Styl głowy&quot;,&quot;section&quot;:&quot;Hologram&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rzadko&quot;,&quot;Średnio&quot;,&quot;Gęsto&quot;],&quot;default&quot;:&quot;Średnio&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Szczegółowość (płaszczyzny / linie)&quot;,&quot;section&quot;:&quot;Hologram&quot;},&quot;intensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.4,&quot;max&quot;:2,&quot;step&quot;:0.05,&quot;default&quot;:0.4,&quot;tsType&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Jasność&quot;,&quot;section&quot;:&quot;Hologram&quot;},&quot;sway&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Kołysanie głowy&quot;,&quot;section&quot;:&quot;Hologram&quot;}}">
+class Component extends DCLogic {
+  THEMES = [
+    { id: 'cyan', name: 'Cyjan', a: '#62e3ff', b: '#2f6bff' },
+    { id: 'amber', name: 'Bursztyn', a: '#ffc46b', b: '#ff5a2e' },
+    { id: 'ice', name: 'Lód', a: '#eef2ff', b: '#7c88ff' },
+    { id: 'neon', name: 'Neon', a: '#3ff0ff', b: '#ff3fb4' },
+    { id: 'jade', name: 'Jadeit', a: '#7dffb8', b: '#1f9fa3' },
+  ];
+  CONV = [
+    { q: 'JARVIS, jaki mam plan na jutro?', a: 'Masz jutro trzy spotkania. Pierwsze o 9:30 — przegląd projektu z Kasią. Przypomnę ci o 9:00.' },
+    { q: 'Przygaś światło w salonie.', a: 'Gotowe. Salon świeci teraz na 35%.', fx: s => ({ lights: s.lights.map(l => l.id === 'salon' ? { ...l, on: true, v: 35 } : l) }) },
+    { q: 'Jaka będzie pogoda wieczorem?', a: 'Około zera, zachmurzenie. Po 22:00 możliwy deszcz ze śniegiem — weź kurtkę.' },
+    { q: 'Uruchom diagnostykę domu.', a: 'Brak odpowiedzi z czujnika w garażu. Ponawiam połączenie…', err: true },
+  ];
+  STATES = [['idle', 'Bezczynny', 'GOTOWY'], ['listening', 'Słucha', 'SŁUCHAM'], ['thinking', 'Myśli', 'ANALIZUJĘ'], ['speaking', 'Mówi', 'MÓWIĘ'], ['error', 'Alarm', 'BŁĄD CZUJNIKA']];
+  state = {
+    mode: 'panele', st: 'idle', themeId: 'cyan', customA: '#62e3ff', customB: '#2f6bff', settings: false, now: new Date(),
+    cpu: 23, ram: 9.4, gpu: 41, net: 312, spark: [12, 18, 14, 22, 30, 26, 19, 24, 28, 21, 17, 23, 29, 25, 20, 23],
+    user: '', reply: '', history: [], convIdx: 0, t: 0,
+    lights: [{ id: 'salon', name: 'Salon', on: true, v: 60 }, { id: 'kuchnia', name: 'Kuchnia', on: false, v: 80 }, { id: 'sypialnia', name: 'Sypialnia', on: true, v: 25 }, { id: 'biuro', name: 'Biuro', on: true, v: 90 }],
+    temp: 21.5, locked: true, scene: null,
+    tasks: [{ time: '09:30', name: 'Przegląd projektu z Kasią', done: false }, { time: '13:00', name: 'Lunch z Markiem', done: false }, { time: '15:00', name: 'Odnowić domenę', done: true }, { time: '17:30', name: 'Siłownia', done: false }],
+  };
+  componentDidMount() {
+    this.timers = [setInterval(() => this.setState({ now: new Date() }), 1000), setInterval(() => this.tickSys(), 1500), setInterval(() => { if (this.state.st !== 'idle') this.setState(s => ({ t: s.t + 1 })); }, 120)];
+    this.tos = [];
+    this.onKey = e => {
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); this.talk(); }
+      else if (e.key === 'Escape') this.setState({ settings: false });
+      else if (/^[1-5]$/.test(e.key)) this.setSt(this.STATES[+e.key - 1][0]);
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.push();
+  }
+  componentDidUpdate() { this.push(); }
+  componentWillUnmount() { this.timers.forEach(clearInterval); this.tos.forEach(clearTimeout); clearInterval(this.ti); window.removeEventListener('keydown', this.onKey); }
+  theme() {
+    const s = this.state;
+    if (s.st === 'error') return { a: '#ff4d5e', b: '#ff9a3c' };
+    if (s.themeId === 'custom') return { a: s.customA, b: s.customB };
+    return this.THEMES.find(t => t.id === s.themeId);
+  }
+  push() {
+    const t = this.theme(), P = this.props;
+    const d = { state: this.state.st, a: t.a, b: t.b, photo: P.photoFace ?? true, style: (P.style ?? 'Rzeźba') === 'Rzeźba' ? 'sculpt' : 'slices', density: { 'Rzadko': 'low', 'Średnio': 'mid', 'Gęsto': 'high' }[P.density] || 'mid', intensity: P.intensity ?? 1, sway: P.sway ?? true };
+    const p = this._last;
+    if (p && Object.keys(d).every(k => p[k] === d[k])) return;
+    this._last = d; window.__jarvisHead = d;
+    window.dispatchEvent(new CustomEvent('jarvis-head', { detail: d }));
+  }
+  tickSys() {
+    this.setState(s => {
+      const boost = s.st === 'thinking' ? 30 : s.st === 'speaking' ? 10 : 0;
+      const cpu = Math.round(Math.min(96, Math.max(6, 18 + boost + (Math.random() - 0.5) * 14)));
+      return { cpu, ram: +(9.2 + Math.random() * 0.6 + boost / 40).toFixed(1), gpu: Math.round(35 + boost + Math.random() * 12), net: Math.round(280 + Math.random() * 80), spark: [...s.spark.slice(1), cpu] };
+    });
+  }
+  after(ms, fn) { this.tos.push(setTimeout(fn, ms)); }
+  setSt(st) { this.cancel(); this.setState({ st }); }
+  cancel() { this.tos.forEach(clearTimeout); this.tos = []; clearInterval(this.ti); this.busy = false; }
+  type(text, key, speed, done) {
+    let i = 0; clearInterval(this.ti);
+    this.ti = setInterval(() => { i++; this.setState({ [key]: text.slice(0, i) }); if (i >= text.length) { clearInterval(this.ti); done(); } }, speed);
+  }
+  talk() {
+    if (this.busy) return;
+    this.busy = true;
+    const c = this.CONV[this.state.convIdx % this.CONV.length];
+    this.setState({ st: 'listening', user: '', reply: '', settings: false });
+    this.after(500, () => this.type(c.q, 'user', 42, () => this.after(450, () => {
+      this.setState({ st: 'thinking' });
+      this.after(1400, () => {
+        this.setState(s => ({ st: c.err ? 'error' : 'speaking', ...(c.fx ? c.fx(s) : {}) }));
+        this.type(c.a, 'reply', 30, () => this.after(c.err ? 2600 : 1100, () => {
+          this.setState(s => ({ st: 'idle', history: [...s.history, { q: c.q, a: c.a }].slice(-3), convIdx: s.convIdx + 1 }));
+          this.busy = false;
+        }));
+      });
+    })));
+  }
+  renderVals() {
+    const s = this.state, th = this.theme(), ac = th.a, mix = p => `color-mix(in oklch, ${ac} ${p}%, transparent)`;
+    const on = (v, a, b) => (v ? a : b);
+    const panele = s.mode === 'panele', dom = s.mode === 'dom';
+    const n = s.now, pad = x => String(x).padStart(2, '0');
+    const stRow = this.STATES.find(r => r[0] === s.st);
+    const tk = s.t;
+    const micAmp = s.st === 'speaking' ? [0.5, 0.9, 1, 0.8, 0.5] : s.st === 'listening' ? [0.4, 0.7, 0.9, 0.6, 0.4] : s.st === 'thinking' ? [0.3, 0.3, 0.3, 0.3, 0.3] : [0.25, 0.4, 0.55, 0.4, 0.25];
+    const lively = s.st === 'speaking' || s.st === 'listening';
+    const active = s.st !== 'idle';
+    return {
+      st: s.st, ac, ac2: th.b, acDim: mix(55), acFaint: mix(20),
+      bgGlow: `radial-gradient(ellipse 45% 55% at 50% 48%, color-mix(in oklch, ${th.b} 16%, transparent), transparent 72%)`,
+      modes: [['rdzen', 'Rdzeń'], ['panele', 'Panele'], ['dom', 'Dom']].map(([id, label]) => ({ label, bg: on(s.mode === id, ac, 'transparent'), fg: on(s.mode === id, '#03070b', '#8a98a2'), onClick: () => this.setState({ mode: id }) })),
+      hhmm: `${pad(n.getHours())}:${pad(n.getMinutes())}`, ss: pad(n.getSeconds()),
+      dateStr: n.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }),
+      toggleSettings: () => this.setState(x => ({ settings: !x.settings })),
+      pOp: on(panele, 1, 0), pPe: on(panele, 'auto', 'none'), pTxL: on(panele, '0px', '-30px'), pTxR: on(panele, '0px', '30px'),
+      dOp: on(dom, 1, 0), dPe: on(dom, 'auto', 'none'), dTxL: on(dom, '0px', '-30px'), dTxR: on(dom, '0px', '30px'),
+      cpu: s.cpu,
+      spark: s.spark.map((v, i) => ({ h: Math.max(3, v * 0.42) + 'px', c: i === s.spark.length - 1 ? ac : mix(35) })),
+      meters: [{ label: 'Pamięć', val: `${String(s.ram).replace('.', ',')} / 32 GB`, w: (s.ram / 32 * 100) + '%' }, { label: 'GPU', val: s.gpu + '%', w: s.gpu + '%' }, { label: 'Sieć', val: s.net + ' Mb/s', w: (s.net / 500 * 100) + '%' }],
+      tasks: s.tasks.map((t, i) => ({ ...t, op: on(t.done, 0.4, 1), td: on(t.done, 'line-through', 'none'), bd: on(t.done, ac, 'rgba(255,255,255,.25)'), bg: on(t.done, ac, 'transparent'), onClick: () => this.setState(x => ({ tasks: x.tasks.map((y, j) => j === i ? { ...y, done: !y.done } : y) })) })),
+      tasksLeft: `${s.tasks.filter(t => !t.done).length} DO ZROBIENIA`,
+      history: s.history.slice().reverse(), noHistory: s.history.length === 0,
+      lights: s.lights.map((l, i) => ({
+        name: l.name, v: l.v, status: on(l.on, `włączone · ${l.v}%`, 'wyłączone'), sc: on(l.on, ac, '#6c7a85'),
+        tBg: on(l.on, ac, 'rgba(255,255,255,.12)'), kx: on(l.on, '21px', '3px'), kBg: on(l.on, '#03070b', '#9aa7b0'), sOp: on(l.on, 1, 0.35),
+        toggle: () => this.setState(x => ({ scene: null, lights: x.lights.map((y, j) => j === i ? { ...y, on: !y.on } : y) })),
+        onV: e => { const v = +e.target.value; this.setState(x => ({ scene: null, lights: x.lights.map((y, j) => j === i ? { ...y, v, on: v > 0 } : y) })); },
+      })),
+      temp: s.temp.toFixed(1).replace('.', ','),
+      tempUp: () => this.setState(x => ({ temp: Math.min(28, x.temp + 0.5) })), tempDown: () => this.setState(x => ({ temp: Math.max(15, x.temp - 0.5) })),
+      lockLabel: on(s.locked, 'Zamknięte', 'Otwarte'), lockBtn: on(s.locked, 'Otwórz', 'Zamknij'), lockBd: on(s.locked, 'rgba(255,255,255,.15)', ac), lockFg: on(s.locked, '#c3ced5', ac),
+      toggleLock: () => this.setState(x => ({ locked: !x.locked })),
+      scenes: [['wieczor', 'Wieczór', [40, 0, 20, 0]], ['kino', 'Kino', [8, 0, 0, 0]], ['wyjscie', 'Wyjście', [0, 0, 0, 0]]].map(([id, name, vals]) => ({
+        name, bd: on(s.scene === id, ac, 'rgba(255,255,255,.1)'), bg: on(s.scene === id, mix(14), 'transparent'), fg: on(s.scene === id, ac, '#c3ced5'),
+        onClick: () => this.setState(x => ({ scene: id, locked: id === 'wyjscie' ? true : x.locked, lights: x.lights.map((l, j) => ({ ...l, on: vals[j] > 0, v: vals[j] > 0 ? vals[j] : l.v })) })),
+      })),
+      capUser: s.user ? `„${s.user}”` : '',
+      capMain: s.reply || (s.st === 'idle' && !s.user ? 'Naciśnij spację lub mikrofon, żeby porozmawiać' : s.st === 'thinking' ? '…' : ''),
+      capColor: s.reply ? '#eef4f7' : '#5d6a73',
+      talk: () => this.talk(),
+      micBg: on(active, mix(18), 'rgba(8,13,18,.6)'), micFg: ac, micGlow: on(active, '36px', '0px'),
+      micBars: micAmp.map((a, i) => ({ h: Math.round(22 * (lively ? Math.max(0.2, a * (0.4 + 0.6 * Math.abs(Math.sin(tk * 0.9 + i * 1.7)))) : a)) + 'px' })),
+      stLabel: stRow[2],
+      states: this.STATES.map(([id, label]) => ({ label, bd: on(s.st === id, ac, 'rgba(255,255,255,.1)'), bg: on(s.st === id, mix(16), 'transparent'), fg: on(s.st === id, ac, '#8a98a2'), onClick: () => this.setSt(id) })),
+      setOp: on(s.settings, 1, 0), setPe: on(s.settings, 'auto', 'none'), setTx: on(s.settings, '0px', '420px'),
+      themes: this.THEMES.map(t => ({ name: t.name, grad: `linear-gradient(135deg, ${t.a}, ${t.b})`, bd: on(s.themeId === t.id, t.a, 'rgba(255,255,255,.08)'), fg: on(s.themeId === t.id, '#fff', '#9aa7b0'), onClick: () => this.setState({ themeId: t.id, customA: t.a, customB: t.b }) })),
+      customA: s.customA, customB: s.customB,
+      onCustomA: e => this.setState({ themeId: 'custom', customA: e.target.value }),
+      onCustomB: e => this.setState({ themeId: 'custom', customB: e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>
