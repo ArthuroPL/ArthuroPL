@@ -8,4 +8,4 @@ Vite + React + TS (front) i Express (`server/`).
 
 - Prawdziwe dane: pogoda (Open-Meteo), status systemu (`systeminformation`), mowa (Web Speech API, pl-PL, najlepiej Chrome/Edge), odpowiedzi (Claude przez `/api/chat`).
 - Dane przykładowe: kalendarz i dom — `src/lib/home.ts`.
-- Postać: `public/assets/figure.png` (wycięta z grafiki). Warstwy i animacja: `src/components/FigureHead.tsx`.
+- Postać: kadry w `public/assets/poses/` (wycięte z Twoich zdjęć). Lista ujęć, kąty i punkty ust: `src/components/FigureHead.tsx` (`POSES`). Obrót za kursorem = przenikanie ujęć, „Myśli” = pełny obrót.

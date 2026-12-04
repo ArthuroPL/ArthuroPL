@@ -27,7 +27,7 @@ input[type=range]{height:4px;margin:0;width:100%}
 
 /* ---- figura ---- */
 .fig-wrap{position:absolute;inset:0;display:flex;justify-content:center;pointer-events:none}
-.fig{position:absolute;top:70px;height:calc(100% - 70px);aspect-ratio:910/924;max-width:100%}
+.fig{position:absolute;top:70px;height:calc(100% - 70px);max-width:100%}
 .fig-beam{position:absolute;left:50%;bottom:0;width:min(78vh,60vw);height:80%;transform:translateX(-50%);
   background:linear-gradient(to top,color-mix(in oklch,var(--b) calc(26% * var(--i)),transparent),transparent 85%);
   clip-path:polygon(32% 100%,68% 100%,100% 0,0 0);opacity:.55}
@@ -44,10 +44,8 @@ input[type=range]{height:4px;margin:0;width:100%}
 .fig-stack{position:absolute;inset:0;filter:drop-shadow(0 0 22px color-mix(in oklch,var(--a) calc(var(--glow,.35) * 55%),transparent)) drop-shadow(10px -4px 14px color-mix(in oklch,var(--a) calc(var(--glow,.35) * 40%),transparent));
   -webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 86%);mask-image:linear-gradient(to bottom,#000 58%,transparent 86%)}
 .layer{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;will-change:transform}
-.layer.head{-webkit-mask-image:radial-gradient(ellipse 17% 16.5% at 44.5% 12%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 17% 16.5% at 44.5% 12%,#000 62%,transparent 100%)}
-.layer.jaw{-webkit-mask-image:radial-gradient(ellipse 8% 5.5% at 46.7% 22.5%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 8% 5.5% at 46.7% 22.5%,#000 55%,transparent 100%)}
-.layer.fx{-webkit-mask-image:url(/assets/figure.png);mask-image:url(/assets/figure.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
+.layer.fx{-webkit-mask-image:var(--img);mask-image:var(--img);-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
 .layer.tint{background:linear-gradient(to bottom,color-mix(in oklch,var(--a) 70%,transparent) 0%,transparent 35%,color-mix(in oklch,var(--b) 90%,transparent) 100%);mix-blend-mode:soft-light;opacity:calc(.55 + var(--err,0) * .6)}
 .layer.scanband{background:linear-gradient(to bottom,transparent calc(var(--scan,0%) - 7%),color-mix(in oklch,var(--a) 85%,#fff 15%) var(--scan,0%),transparent calc(var(--scan,0%) + 7%));mix-blend-mode:screen;opacity:calc(.35 + var(--think,0) * .5)}
 .layer.lines{background:repeating-linear-gradient(to bottom,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);opacity:.35;mix-blend-mode:multiply}
-.layer.glitch{opacity:0;mix-blend-mode:screen;filter:hue-rotate(160deg) saturate(2)}
+.layer.glitch{background-size:100% 100%;opacity:0;mix-blend-mode:screen;filter:hue-rotate(160deg) saturate(2)}
